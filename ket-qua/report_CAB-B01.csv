@@ -30,10 +30,25 @@ hoso,P002,split,ro_ri_nguoi,cao,Ô 3,train: cab_2074.mp4 | test: cab_2094.mp4;ca
 hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,ô khau_trang × dem_ir: 7 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang × nang_gat: 0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang × ham: 8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,yawn: chỉ 3/63 frame mouth=yawn
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,"mouth=yawn liên tục 63 frame, sự kiện yawn phủ 3"
+dms,cab_1002,120-269,frame_thieu_su_kien,cao,DMS,"gaze=phone liên tục 150 frame, sự kiện phone phủ 0"
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,"eye=closed liên tục 48 frame, sự kiện eyes_closed phủ 0"
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,gaze ngoài tập giá trị: ''
+dms,cab_1004,70-109,su_kien_vs_frame,cao,DMS,eyes_closed có 18 frame eye=open
+dms,cab_1005,141-146,su_kien_vs_frame,cao,DMS,eyes_closed có 1 frame eye=open
+dms,cab_1007,156-194,su_kien_vs_frame,cao,DMS,eyes_closed có 6 frame eye=open
+dms,cab_1007,156-185,chong_lan,cao,DMS,eyes_closed 150-185 chồng 156-194
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,mattrai: eye=open nhưng EAR thấp hơn 45% mức mở 0.210 (min 0.027)
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,mattrai: eye=open nhưng EAR thấp hơn 45% mức mở 0.298 (min 0.021)
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,matphai: eye=open nhưng EAR thấp hơn 45% mức mở 0.303 (min 0.025)
 dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,"đảo trái/phải theo ảnh (mattrai>=matphai, longmaytrai>=longmayphai)"
 dms,cab_1005,200-209,trung_point_id,cao,Bài 3,group F1 lặp point_id: 20
 dms,cab_1006,20-80,thieu_skeleton,cao,Bài 3,thiếu skeleton: longmayphai
 dms,cab_1006,220-230,occ_va_out,cao,Bài 3,point_id 27 vừa occluded vừa outside
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,ghế S2 belt=fastened nhưng không có mặt nạ part=diagonal
+oms,19,ann=131;132,mat_na_trung,cao,Bài 2,hai mặt nạ dây trùng 92% diện tích mặt nạ nhỏ hơn
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,mặt nạ dây chéo S1 phủ cổ tay điểm 10 của person 145
 oms,23,ann=160,pose_dao_lr,cao,Bài 4,"pose ghế S2 đảo L/R ở cặp 7/6,13/12 (L = số lẻ = trái ảnh)"
 oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm vừa Occluded vừa Outside: 14
 oms,28,ann=194,pose_thieu_scope,tb,Bài 4,pose ghế S4 chỉ 5/17 Visible mà không ghi UNCERTAIN_SCOPE
@@ -41,6 +56,15 @@ oms,31,ann=206,thieu_pose,cao,Bài 4,person ghế S3 không có pose
 hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ không kèm chữ GPS: 21.0131, 105.7768"
 hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên người dạng chữ thường: tran.thi.binh
 hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,biển số xe: 30A-512.34
+dms,cab_1008,126-173,mar_vs_nhan,tb,DMS,MAR cao 48 frame mà mouth không phải yawn
+dms,cab_1003,,lech_kich_ban,tb,DMS,"DMS-03: kỳ vọng eyes_closed=2, có 1"
+dms,cab_1005,,lech_kich_ban,tb,DMS,"DMS-05: kỳ vọng eyes_closed=0, có 1"
+dms,cab_1007,,lech_kich_ban,tb,DMS,"DMS-07: kỳ vọng eyes_closed=1, có 2"
+oms,15,ann=107,seat_theo_hong,tb,Bài 1 × Bài 4,"seat=S5 nhưng trung điểm hông (638,320) nằm trong vùng S4"
+oms,15,ann=106;107,ghe_tre_lech,tb,Bài 1,person 107 nằm trong ghế trẻ em S4 nhưng seat=S5
+oms,33,ann=219,belt_khong_can_cu,tb,Bài 1,"ghế S5 belt=fastened nhưng hai vai bị che, không thấy dây (nên là unknown)"
+oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1,ghế trẻ em S3 không có person child nhưng lòng ghế có hình (std=27): mở ảnh xem có thiếu nhãn trẻ
+oms,38,ann=246,seat_theo_hong,tb,Bài 1 × Bài 4,"seat=S4 nhưng trung điểm hông (959,319) nằm trong vùng S3"
 dms,cab_1001,180-181,nhay_diem,tb,Bài 3,skeleton moingoai nhảy >10% bề rộng mặt
 dms,cab_1002,30-30,nhay_diem,tb,Bài 3,skeleton longmaytrai nhảy >10% bề rộng mặt
 dms,cab_1002,61-61,nhay_diem,tb,Bài 3,skeleton longmaytrai nhảy >10% bề rộng mặt
