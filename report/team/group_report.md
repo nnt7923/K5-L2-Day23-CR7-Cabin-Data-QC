@@ -33,7 +33,7 @@ Chi tiết theo quy tắc:
 Trên lô luyện CAB-L01 (bản script nộp), phần bắt buộc đạt precision 92,9% và recall 100% (26/26), điểm script 40/40. Phần điểm cộng đạt recall 100% (5/5) và precision 71,4%.
 
 ## 2. Người xem gì
-- **Đã mở và xác nhận 47 dòng issue** (`ket-qua/issue_list.csv`, I-001 đến I-049; I-021, I-022 đã bỏ, xem mục 3). Mọi cờ trong report đều có dòng issue tương ứng; riêng các clip dùng chung một phiếu lỗi được gộp vào một dòng đại diện. Cách chọn:
+- **Đã mở và xác nhận 47 dòng issue** (`ket-qua/issue_list.csv`, I-001 đến I-049; I-021, I-022 đã bỏ, xem mục 3). Mọi cờ trong report đều đã được xác nhận. Cờ là hệ quả của cùng một lỗi gốc được gộp vào dòng của lỗi gốc, gồm 6 cờ DMS: `frame_thieu_su_kien` cab_1001 226–288, `su_kien_vs_frame` cab_1004 70–109 và cab_1007 156–194, `lech_kich_ban` cab_1003, cab_1005, cab_1007. Các clip dùng chung một phiếu lỗi cũng được gộp vào một dòng đại diện. Cách chọn:
   - **OMS: tất cả 15 cờ, gồm đủ 9 cờ mức cao.** Mở bằng `xem.py oms`, ảnh lưu ở `ket-qua/issue/xem_oms_*.png` (I-025 đến I-031, I-035 đến I-041; Long và Hiếu).
   - **DMS: tất cả 24 cờ.** Mở frame bằng `xem.py dms` / `xem.py ear` hoặc đọc `events.csv`, `frames.csv`, `face_points.csv` (I-016 đến I-020, I-023, I-024, I-042 đến I-049; Phú, Phúc, Long). Các cờ là hệ quả của cùng một lỗi gốc được ghi chung một dòng, ví dụ cờ `frame_thieu_su_kien` ở cab_1002 120–269 là do sự kiện phone bị đảo start/end (I-023), cờ `lech_kich_ban` ở cab_1005 là do sự kiện chớp mắt bị gán thành nhắm mắt (I-024).
   - **Hồ sơ: tất cả 29 cờ.** Mỗi phiếu lỗi mở một dòng đại diện, các clip dùng chung phiếu ghi ở `ghi_chu` (C021 có 5 clip, C026 có 5 clip, C045 có 4 clip). Kiểm bằng tên bảng, khoá dòng và cột (I-001 đến I-015, I-032 đến I-034; Trường, Long).
