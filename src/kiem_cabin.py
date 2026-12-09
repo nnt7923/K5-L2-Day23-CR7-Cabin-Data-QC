@@ -181,7 +181,53 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    loi = defaultdict(list)  # (clip, quy_tac) -> list[int]
+    chi_tiet_mau = {}
+
+    for clip, frows in L["frames"].items():
+        for fr_row in frows:
+            fr = int(fr_row["frame"])
+            rows = L["diem"].get((clip, fr), [])
+
+            # 1. Thiếu hẳn một skeleton trong frame
+            skels_co = {r["skeleton"] for r in rows}
+            thieu_sk = [s for s in SKELETON if s not in skels_co]
+            if thieu_sk:
+                loi[(clip, "thieu_skeleton")].append(fr)
+                chi_tiet_mau.setdefault((clip, "thieu_skeleton"), f"thiếu skeleton: {','.join(thieu_sk)}")
+
+            # 2. Point ID lặp trong cùng group
+            theo_group = defaultdict(list)
+            for r in rows:
+                theo_group[r["group"]].append(r["point_id"])
+            for grp, pids in theo_group.items():
+                lap = [pid for pid, cnt in Counter(pids).items() if cnt > 1]
+                if lap:
+                    loi[(clip, "trung_point_id")].append(fr)
+                    chi_tiet_mau.setdefault((clip, "trung_point_id"), f"group {grp} lặp point_id: {','.join(lap)}")
+                    break
+
+            # 3. Điểm vừa occluded=1 vừa outside=1
+            occ_out = [r["point_id"] for r in rows if r["occluded"] == "1" and r["outside"] == "1"]
+            if occ_out:
+                loi[(clip, "occ_va_out")].append(fr)
+                chi_tiet_mau.setdefault((clip, "occ_va_out"), f"point_id {','.join(occ_out)} vừa occluded vừa outside")
+
+            # 4. Đảo trái/phải theo ảnh
+            diem = diem_dung_duoc(L, clip, fr)
+            dao = []
+            for sk_trai, sk_phai in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+                xs_t = [diem[p][0] for p in SKELETON[sk_trai] if p in diem]
+                xs_p = [diem[p][0] for p in SKELETON[sk_phai] if p in diem]
+                if xs_t and xs_p and (sum(xs_t) / len(xs_t)) >= (sum(xs_p) / len(xs_p)):
+                    dao.append(f"{sk_trai}>={sk_phai}")
+            if dao:
+                loi[(clip, "dao_trai_phai")].append(fr)
+                chi_tiet_mau.setdefault((clip, "dao_trai_phai"), f"đảo trái/phải theo ảnh ({', '.join(dao)})")
+
+    for (clip, quy_tac), frames in loi.items():
+        for a, b in gop_frame(frames):
+            flag("dms", clip, f"{a}-{b}", quy_tac, "cao", "Bài 3", chi_tiet_mau[(clip, quy_tac)])
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -223,7 +269,56 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    loi = defaultdict(list)
+    chi_tiet_mau = {}
+
+    for clip, frows in L["frames"].items():
+        prev_fr, prev_diem = None, None
+        for fr_row in frows:
+            fr = int(fr_row["frame"])
+            x1, y1 = float(fr_row["face_x1"]), float(fr_row["face_y1"])
+            x2, y2 = float(fr_row["face_x2"]), float(fr_row["face_y2"])
+            w = x2 - x1
+            diem = diem_dung_duoc(L, clip, fr)
+
+            # 1. Điểm nằm ngoài hộp mặt
+            ngoai = [str(pid) for pid, (x, y) in diem.items() if not (x1 <= x <= x2 and y1 <= y <= y2)]
+            if ngoai:
+                loi[(clip, "diem_ngoai_hop", "tb")].append(fr)
+                chi_tiet_mau.setdefault((clip, "diem_ngoai_hop"), f"điểm ngoài hộp mặt: {','.join(ngoai)}")
+
+            # 2. Skeleton nhảy > 10% bề rộng mặt giữa hai frame liên tiếp
+            if prev_diem is not None and fr - prev_fr == 1 and w > 0:
+                for sk, pids in SKELETON.items():
+                    chung = [p for p in pids if p in diem and p in prev_diem]
+                    if not chung:
+                        continue
+                    cx0 = sum(prev_diem[p][0] for p in chung) / len(chung)
+                    cy0 = sum(prev_diem[p][1] for p in chung) / len(chung)
+                    cx1 = sum(diem[p][0] for p in chung) / len(chung)
+                    cy1 = sum(diem[p][1] for p in chung) / len(chung)
+                    if math.hypot(cx1 - cx0, cy1 - cy0) > 0.10 * w:
+                        loi[(clip, "nhay_diem", "tb")].append(fr)
+                        chi_tiet_mau.setdefault((clip, "nhay_diem"), f"skeleton {sk} nhảy >10% bề rộng mặt")
+                        break
+
+            # 3. Thứ tự dọc: mắt < mũi < miệng (mức thấp)
+            mat_y = [diem[p][1] for p in range(14, 30) if p in diem]
+            mui_y = [diem[p][1] for p in range(10, 14) if p in diem]
+            mieng_y = [diem[p][1] for p in range(30, 50) if p in diem]
+            if mat_y and mui_y and mieng_y:
+                ym = sum(mat_y) / len(mat_y)
+                yn = sum(mui_y) / len(mui_y)
+                yk = sum(mieng_y) / len(mieng_y)
+                if not (ym < yn < yk):
+                    loi[(clip, "thu_tu_doc", "thap")].append(fr)
+                    chi_tiet_mau.setdefault((clip, "thu_tu_doc"), f"thứ tự dọc bất thường (mắt={ym:.1f}, mũi={yn:.1f}, miệng={yk:.1f})")
+
+            prev_fr, prev_diem = fr, diem
+
+    for (clip, quy_tac, muc), frames in loi.items():
+        for a, b in gop_frame(frames):
+            flag("dms", clip, f"{a}-{b}", quy_tac, muc, "Bài 3", chi_tiet_mau[(clip, quy_tac)])
 
 # =====================================================================
 def main():
