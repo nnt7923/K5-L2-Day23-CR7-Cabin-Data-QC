@@ -13,6 +13,7 @@ Vai trò: trưởng nhóm, phụ trách phần hồ sơ của script, tích hợ
 - **Sửa checker danh tính cơ bản**: chữ GPS chỉ bị cờ khi đi kèm toạ độ, để không cờ ghi chú "GPS tắt".
 - **Kết quả trên lô luyện CAB-L01** (`cham_report.py`): phần hồ sơ bắt đủ 13/13 lỗi bắt buộc, 0 cờ nhầm. Trước khi sửa, cả script có 30 cờ, precision bắt buộc 26,7%, recall 30,8%; sau phần hồ sơ: 24 cờ, precision 100%, recall 61,5% (phần còn thiếu thuộc DMS/OMS của các bạn).
 - **Lô chấm CAB-B01**: sinh `ket-qua/report_CAB-B01.csv`; xác nhận tay toàn bộ cờ hồ sơ trên `manifest.csv`, `phieu_dong_y.csv`, `chia_tap.csv`, `nguoi_tham_gia.csv`, ghi thành issue `I-001` đến `I-015` trong `ket-qua/issue_list.csv` (cả 15 đều là lỗi thật).
+- **Tích hợp và soát hồ sơ nộp:** gộp code của cả nhóm; bản cuối trên lô luyện đạt precision bắt buộc 92,9%, recall 100% (26/26), điểm script 40/40. Chạy lại CAB-B01 (68 cờ, khớp report nộp), gộp 8 dòng issue DMS của Phú và Phúc vào `issue_list.csv` (I-042 đến I-049), ghép các cờ hệ quả vào dòng lỗi gốc (I-023, I-024, I-047), bỏ I-021/I-022 vì quy tắc đã sửa và cập nhật mục 2–4 của Ô 4.
 - Chia việc cho nhóm trong `TEAM.md`, tạo fork https://github.com/nnt7923/K5-L2-Day23-CR7-Cabin-Data-QC, gộp code và chạy lại report trước khi nộp.
 
 ## Điều rút ra
