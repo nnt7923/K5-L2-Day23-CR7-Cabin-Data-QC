@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân công Day 23 · Cabin Data QC · Nhóm CR7</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#5d6676;--line:#e3e6eb;--acc:#2f6fdb;--warn:#c2410c;--ok:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#1d2330;color:#fff;padding:28px 24px}
+  header h1{margin:0 0 4px;font-size:24px}
+  header p{margin:0;color:#c9d1de}
+  main{max-width:1080px;margin:0 auto;padding:24px}
+  h2{font-size:19px;margin:32px 0 12px;border-bottom:2px solid var(--line);padding-bottom:6px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f5}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;border-top:5px solid var(--c,#2f6fdb)}
+  .card h3{margin:0;font-size:20px}
+  .role{color:var(--mute);font-size:13px;margin:2px 0 12px}
+  .card h4{margin:14px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin:3px 0}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13px}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef1f5;margin:2px 4px 2px 0}
+  .warn{color:var(--warn)}
+  .note{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:12px 16px}
+  ol.steps li{margin:6px 0}
+  footer{color:var(--mute);font-size:13px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phân công · Day 23 Cabin Data QC (lô CAB-B01)</h1>
+  <p>Nhóm CR7 · 5 thành viên: Trường, Phú, Phúc, Hiếu, Long · Mục tiêu: script đạt recall ≥85%, precision ≥75% và nộp đủ hồ sơ</p>
+</header>
+<main>
+
+<h2>1. Tổng quan</h2>
+<table>
+  <tr><th>Người</th><th>Code (trong <code>src/kiem_cabin.py</code>)</th><th>Xác nhận cờ</th><th>Tài liệu / tuỳ chọn (+)</th><th>Kiểm chéo bởi</th></tr>
+  <tr><td><b>Trường</b><br>trưởng nhóm</td><td>TODO-1, TODO-2 (hồ sơ) + tích hợp <code>main()</code></td><td>≈4 cờ hồ sơ</td><td>Fork, report cuối, soát và nộp; duyệt Ô 4</td><td>Long</td></tr>
+  <tr><td><b>Phú</b></td><td>TODO-3, TODO-4 (DMS)</td><td>≈4 cờ DMS</td><td>(+) MAR / kịch bản</td><td>Phúc</td></tr>
+  <tr><td><b>Phúc</b></td><td>TODO-5 (Bài 3, điểm mặt)</td><td>≈3 cờ Bài 3</td><td><code>ket-qua/prompt_ai.md</code>; (+) vị trí Bài 3</td><td>Phú</td></tr>
+  <tr><td><b>Hiếu</b></td><td>TODO-6 (Bài 2, mặt nạ dây)</td><td><b>Toàn bộ cờ OMS mức <code>cao</code></b></td><td>(+) OMS nâng cao</td><td>Long</td></tr>
+  <tr><td><b>Long</b></td><td>TODO-7 (Bài 4, pose)</td><td>≈3 cờ pose</td><td>Gộp <code>issue_list.csv</code>, viết Ô 4; (+) danh tính nâng cao</td><td>Hiếu</td></tr>
+</table>
+<p>Tổng số cờ xác nhận phải <b>≥ 20</b> và gồm <b>tất cả cờ OMS mức cao</b> trong report của nhóm.</p>
+
+<h2>2. Chi tiết từng người</h2>
+<div class="grid">
+
+<div class="card" style="--c:#2f6fdb">
+  <h3>Trường</h3>
+  <div class="role">Trưởng nhóm · Hồ sơ · Tích hợp · Nộp bài</div>
+  <h4>Chuẩn bị (làm đầu tiên)</h4>
+  <ul>
+    <li>Fork repo ở chế độ <b>public</b>, đặt tên <code>K5-L2-DAY23-CR7-CabinDataQC</code>, mời 4 bạn làm cộng tác viên.</li>
+    <li>Tạo <code>.venv</code>, chạy <code>pip install -r requirements.txt</code>, chạy thử 3 lệnh <code>xem.py</code> trong README và gửi hướng dẫn cho cả nhóm.</li>
+  </ul>
+  <h4>TODO-1 · Phiếu đồng ý (<code>todo1_hoso_phieu</code>)</h4>
+  <ul>
+    <li>Chỉ xét file trong <code>manifest.csv</code> có <code>source=real</code>; synthetic <b>không</b> cần phiếu.</li>
+    <li>Không có <code>consent_id</code> → <code>thieu_phieu</code>. Mã không có trong <code>phieu_dong_y.csv</code> → <code>phieu_khong_ton_tai</code>.</li>
+    <li>Phiếu thuộc người khác với <code>person_id</code> của clip → <code>phieu_sai_nguoi</code>.</li>
+    <li>Thiếu 1 trong 6 ô tick (muc_dich, du_lieu, thoi_han, rut_lai, lien_he, don_vi), người tick không phải người tham gia, hoặc <code>trang_thai=da_rut</code> → <code>phieu_khong_hop_le</code>.</li>
+    <li><code>doi_tuong</code> = tên file, <code>vi_tri</code> = tên cột (vd. <code>consent_id</code>).</li>
+    <li>Xong thì <b>bỏ</b> <code>hoso_thieu_phieu_co_ban</code> khỏi <code>main()</code>.</li>
+  </ul>
+  <h4>TODO-2 · Chia tập và ma trận (<code>todo2_hoso_chia_tap_ma_tran</code>)</h4>
+  <ul>
+    <li>Synthetic nằm trong tập test (<code>chia_tap.csv</code>) → <code>synth_trong_test</code>.</li>
+    <li>Một <code>person_id</code> có clip ở cả train và test → <code>ro_ri_nguoi</code>, <code>doi_tuong</code> = person_id.</li>
+    <li>Đếm clip <b>thật</b> theo (phụ kiện của người, light), phụ kiện lấy từ <code>nguoi_tham_gia.csv</code>. Ô nào dưới <code>muc_tieu_moi_o</code> → <code>flag("hoso","ma_tran","kinh|ham","o_thieu",…)</code>.</li>
+  </ul>
+  <h4>Tích hợp và nộp</h4>
+  <ul>
+    <li>Gộp code của 4 bạn, chạy <code>cham_report.py</code> trên lô luyện sau mỗi lần gộp, ghi lại số cờ / precision / recall trước và sau.</li>
+    <li>Chạy <code>python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv</code> và gửi report cho nhóm.</li>
+    <li>Xác nhận khoảng 4 cờ hồ sơ: ghi tên bảng, khoá dòng và cột.</li>
+    <li>Duyệt Ô 4 cùng Long; soát <code>git status</code>, commit, push; nhắc cả nhóm nộp URL fork trên LMS.</li>
+  </ul>
+</div>
+
+<div class="card" style="--c:#0e9f6e">
+  <h3>Phú</h3>
+  <div class="role">DMS · Sự kiện và EAR</div>
+  <h4>TODO-3 · Sự kiện ↔ nhãn frame (<code>todo3_dms_su_kien_vs_frame</code>)</h4>
+  <ul>
+    <li>Đọc <code>events.csv</code> và <code>frames.csv</code> (30 fps), dùng <code>runs()</code> trong <code>cabin_chuan.py</code> để lấy các đoạn liên tiếp.</li>
+    <li>Sự kiện <code>eyes_closed</code> có frame <code>eye=open</code>; sự kiện <code>yawn</code>/<code>phone</code> có dưới một nửa số frame <code>mouth=yawn</code>/<code>gaze=phone</code> → <code>su_kien_vs_frame</code>.</li>
+    <li>Đoạn <code>eye=closed</code> ≥16 frame, <code>mouth=yawn</code> ≥30, <code>gaze=phone</code> ≥30 mà không có sự kiện cùng loại phủ ít nhất một nửa → <code>frame_thieu_su_kien</code>.</li>
+    <li>Nhãn frame nằm ngoài <code>GIA_TRI</code> → <code>gia_tri_khong_hop_le</code>. Hai sự kiện cùng loại chồng nhau → <code>chong_lan</code>.</li>
+    <li><code>vi_tri</code> = frame hoặc khoảng <code>a-b</code> (tính cả hai đầu).</li>
+  </ul>
+  <h4>TODO-4 · EAR (<code>todo4_dms_ear</code>)</h4>
+  <ul>
+    <li>EAR mỗi mắt bằng <code>ear_mat(diem,"mattrai")</code> và <code>ear_mat(diem,"matphai")</code>.</li>
+    <li>Ngưỡng <b>riêng từng clip</b>: mức mở = trung vị EAR ở các frame <code>eye=open</code> của chính clip đó.</li>
+    <li>Cờ đoạn ≥5 frame có <code>eye=open</code> mà EAR &lt; 45% mức mở (xét riêng từng mắt) → <code>ear_vs_nhan</code>.</li>
+    <li class="warn">Không dùng ngưỡng chung 0,2: người đeo kính có EAR lúc mở thấp và sẽ bị cờ nhầm cả clip.</li>
+  </ul>
+  <h4>Xác nhận cờ</h4>
+  <ul>
+    <li>Mở khoảng 4 cờ DMS bằng <code>python src/xem.py dms lo/CAB-B01 &lt;clip&gt; &lt;frame&gt;</code> và <code>xem.py ear</code>; với đoạn frame thì chọn một frame bên trong.</li>
+    <li>Ghi rõ: sửa nhãn (mắt nhắm thật), sửa điểm Bài 3 (loá kính) hay giữ nguyên.</li>
+  </ul>
+  <h4>Tuỳ chọn (+)</h4>
+  <ul>
+    <li><code>tuychon_dms_mar_kich_ban</code>: MAR cao ≥10 frame mà <code>mouth</code> không phải yawn → <code>mar_vs_nhan</code>; số sự kiện khác <code>su_kien_ky_vong</code> trong <code>kich_ban.csv</code> → <code>lech_kich_ban</code> (cờ cấp clip, vị trí trống).</li>
+  </ul>
+</div>
+
+<div class="card" style="--c:#9333ea">
+  <h3>Phúc</h3>
+  <div class="role">Bài 3 · Điểm mặt 50 · Prompt AI</div>
+  <h4>TODO-5 · Cấu trúc điểm mặt (<code>todo5_bai3_cau_truc</code>)</h4>
+  <ul>
+    <li>Dữ liệu: <code>dms/face_points.csv</code>, xét theo từng (clip, frame).</li>
+    <li>Point ID lặp trong một group → <code>trung_point_id</code>.</li>
+    <li>Một skeleton không có dòng nào → <code>thieu_skeleton</code>.</li>
+    <li>Điểm vừa <code>occluded=1</code> vừa <code>outside=1</code> → <code>occ_va_out</code>.</li>
+    <li>Trái/phải <b>theo ảnh</b>: x trung bình mattrai (14–21) phải nhỏ hơn matphai (22–29); longmaytrai (0–4) nhỏ hơn longmayphai (5–9). Sai → <code>dao_trai_phai</code>.</li>
+    <li>Gộp các frame liền nhau bằng <code>gop_frame()</code> để báo theo đoạn.</li>
+  </ul>
+  <h4>Xác nhận cờ</h4>
+  <ul>
+    <li>Mở khoảng 3 cờ Bài 3 bằng <code>xem.py dms</code>, ghi frame và toạ độ điểm làm bằng chứng.</li>
+  </ul>
+  <h4><code>ket-qua/prompt_ai.md</code> (10 điểm)</h4>
+  <ul>
+    <li>Theo mẫu <code>mau/prompt_ai.md</code>: prompt đủ 4 phần, chỉ đưa schema, code và dữ liệu đã giả danh hoá.</li>
+    <li>Gợi ý chọn quy tắc <code>dao_trai_phai</code>: chuẩn bị 5 ca sai và 5 ca đúng, chạy thử, ghi kết quả và chỗ AI làm sai.</li>
+  </ul>
+  <h4>Tuỳ chọn (+)</h4>
+  <ul>
+    <li><code>tuychon_bai3_vi_tri</code>: điểm ngoài hộp mặt (<code>diem_ngoai_hop</code>), skeleton nhảy &gt;10% bề rộng mặt giữa hai frame (<code>nhay_diem</code>), thứ tự dọc mắt &lt; mũi &lt; miệng (<code>thu_tu_doc</code>, mức thấp).</li>
+  </ul>
+</div>
+
+<div class="card" style="--c:#d97706">
+  <h3>Hiếu</h3>
+  <div class="role">OMS · Bài 2 mặt nạ dây · Toàn bộ cờ OMS mức cao</div>
+  <h4>TODO-6 · Mặt nạ dây (<code>todo6_bai2_mat_na</code>)</h4>
+  <ul>
+    <li>Dữ liệu: <code>oms/instances_default.json</code> (COCO, category <code>seatbelt</code>, thuộc tính <code>part</code>/<code>seat</code>).</li>
+    <li>Person có <code>belt=fastened</code> mà ghế đó không có mặt nạ <code>part=diagonal</code> → <code>thieu_mat_na</code>.</li>
+    <li>Cổ tay (pose 10, 11) Visible nằm trong mặt nạ dây chéo → <code>mat_na_phu_tay</code>. Cần điểm pose: phối hợp với Long.</li>
+    <li>Hai mặt nạ trùng &gt;30% diện tích mặt nạ nhỏ hơn → <code>mat_na_trung</code>.</li>
+    <li>Cách làm: vẽ polygon ra ảnh nhị phân bằng <code>PIL.ImageDraw.polygon</code> rồi so pixel bằng numpy.</li>
+    <li><code>doi_tuong</code> = image_id, <code>vi_tri</code> = <code>ann=&lt;id&gt;</code> (nhiều id thì nối bằng <code>;</code>).</li>
+  </ul>
+  <h4>Xác nhận cờ (phần nặng nhất)</h4>
+  <ul>
+    <li>Mở <b>tất cả</b> cờ OMS mức <code>cao</code> trong report CAB-B01 bằng <code>python src/xem.py oms lo/CAB-B01 &lt;image_id&gt;</code>, kể cả cờ <code>trung_ghe</code>, <code>tre_ghe_lai</code> của phần cơ bản.</li>
+    <li>Lưu ảnh cắt vào <code>ket-qua/issue/</code> hoặc ghi toạ độ.</li>
+    <li class="warn">Không cờ <code>can_review=true</code> của trẻ. Trẻ trong ghế trẻ em hoặc người lớn bế trẻ cùng ghế là hợp lệ. Lấy vùng ghế từ <code>so_do_ghe.json</code> (S1, S3 nằm bên phải ảnh).</li>
+    <li>Nếu số cờ cao quá nhiều, báo Trường để chia bớt cho Long hoặc Phúc.</li>
+  </ul>
+  <h4>Tuỳ chọn (+)</h4>
+  <ul>
+    <li><code>tuychon_oms_nang_cao</code>: seat theo trung điểm hông 12–13 (<code>seat_theo_hong</code>), belt=fastened mà hai vai không Visible (<code>belt_khong_can_cu</code>), person trong box child_seat nhưng khác seat (<code>ghe_tre_lech</code>), child_seat không có trẻ (<code>ghe_tre_khong_tre</code>, mức thấp).</li>
+  </ul>
+</div>
+
+<div class="card" style="--c:#dc2626">
+  <h3>Long</h3>
+  <div class="role">OMS · Bài 4 pose · Issue list · Ô 4</div>
+  <h4>TODO-7 · Pose 17 điểm (<code>todo7_bai4_pose</code>)</h4>
+  <ul>
+    <li>Dữ liệu: <code>oms/pose_points.csv</code>, nối với box bằng <code>person_ann_id</code>. L = trái ảnh = số lẻ.</li>
+    <li>Person không có skeleton nào → <code>thieu_pose</code>.</li>
+    <li>Điểm vừa occluded=1 vừa outside=1 → <code>pose_occ_out</code>.</li>
+    <li>Dưới 6 điểm Visible mà scope khác <code>UNCERTAIN_SCOPE</code> (khi còn mốc đầu 1–5) → <code>pose_thieu_scope</code>.</li>
+    <li>Theo ảnh: phải có x(7) &lt; x(6) và x(13) &lt; x(12); sai → <code>pose_dao_lr</code>. <span class="warn">Không kiểm cổ tay: khoanh tay là hợp lệ.</span></li>
+    <li>Viết sẵn hàm đọc pose dùng chung để Hiếu lấy toạ độ cổ tay 10, 11 cho TODO-6.</li>
+  </ul>
+  <h4>Xác nhận cờ</h4>
+  <ul>
+    <li>Mở khoảng 3 cờ pose bằng <code>xem.py oms</code>.</li>
+  </ul>
+  <h4><code>ket-qua/issue_list.csv</code> (25 điểm)</h4>
+  <ul>
+    <li>Gộp dòng issue của cả nhóm theo mẫu <code>mau/issue_list.csv</code>, đánh mã <code>I-001</code>…; xoá 2 dòng ví dụ.</li>
+    <li>Soát đủ ≥20 dòng, đủ cờ OMS mức cao, mỗi dòng có vị trí, bằng chứng, điều khoản guideline, quyết định (lỗi thật / hợp lệ), việc cần làm, người xử lý.</li>
+  </ul>
+  <h4>Ô 4 · <code>report/team/group_report.md</code> (20 điểm)</h4>
+  <ul>
+    <li>Điền số mục quét, số cờ, số cờ mức cao từng phần, <b>khớp report tái tạo</b>.</li>
+    <li>Mô tả cách chọn mẫu, precision ước lượng, phần có thể lọt; mở thêm vài ảnh/clip <b>không</b> bị cờ để ước lượng lỗi lọt.</li>
+    <li>Đề xuất quyết định Release / Hold / Rework kèm mã issue, chốt cùng cả nhóm, Trường duyệt.</li>
+  </ul>
+  <h4>Tuỳ chọn (+)</h4>
+  <ul>
+    <li><code>tuychon_danh_tinh_nang_cao</code>: tên kiểu <code>tran.thi.binh_…</code>, toạ độ không có chữ GPS, biển số kiểu <code>30A-512.34</code>; không cờ "GPS tắt".</li>
+  </ul>
+</div>
+
+</div>
+
+<h2>3. Việc của tất cả mọi người</h2>
+<ul>
+  <li>Hiểu cách script tạo cờ phần mình và giải thích được khi Coach hỏi.</li>
+  <li>Code mỗi TODO trong đúng hàm của mình, không sửa hàm của người khác; gửi Trường gộp qua nhánh hoặc pull request.</li>
+  <li>Dùng đúng mã quy tắc trong <code>docs/ma-quy-tac.md</code>; sai mã thì grader không tính điểm.</li>
+  <li>Mỗi dòng issue gửi cho Long phải có đủ cột theo mẫu.</li>
+  <li>Báo cáo cá nhân <code>report/team/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code> theo <code>mau/bao_cao_ca_nhan.md</code>.</li>
+  <li>Ô 5: chép <code>mau/tu_cham.csv</code> thành <code>local/tu_cham_&lt;MSSV&gt;.csv</code>, điền và <b>nộp riêng qua LMS</b>.</li>
+  <li>Tự nộp <b>URL fork public</b> trên LMS bằng tài khoản cá nhân.</li>
+  <li>Điền MSSV vào <code>TEAM.md</code>.</li>
+</ul>
+
+<h2>4. Mốc thời gian</h2>
+<ol class="steps">
+  <li><b>Mốc 1 · Viết code:</b> mỗi người xong TODO của mình và tự chạy trên lô luyện. Trường gộp code, chạy <code>python src/cham_report.py r_luyen.csv luyen/dap_an_CAB-L01.csv</code> đến khi recall ≥80%, precision ≥70%.</li>
+  <li><b>Mốc 2 · Xác nhận cờ:</b> Trường chạy lô CAB-B01 và gửi report. Mọi người mở ảnh xác nhận cờ phần mình, gửi dòng issue cho Long.</li>
+  <li><b>Mốc 3 · Hoàn thiện:</b> Long gộp issue list và viết Ô 4, cả nhóm chốt quyết định lô. Phúc nộp <code>prompt_ai.md</code>. Mỗi người viết báo cáo cá nhân.</li>
+  <li><b>Mốc 4 · Nộp:</b> Trường chạy lại report cuối từ đúng phiên bản script, commit, push. Mọi người nộp URL fork và Ô 5 trên LMS.</li>
+</ol>
+<div class="note"><b>Hạn nộp:</b> ca sáng trước 23:59 ngày lab; ca chiều/tối trước 11:59 ngày hôm sau (GMT+7). Nếu hai mốc khác nhau, theo mốc đến trước.</div>
+
+<h2>5. Thang điểm để ưu tiên</h2>
+<table>
+  <tr><th>Phần</th><th>Điểm</th><th>Phụ trách chính</th></tr>
+  <tr><td>Script (recall ≥85% → 25đ, precision ≥75% → 15đ)</td><td>40</td><td>Cả 5 người, Trường tích hợp</td></tr>
+  <tr><td>Issue list</td><td>25</td><td>Long gộp, Hiếu (OMS cao), mọi người góp</td></tr>
+  <tr><td>Ô 4 và quyết định lô</td><td>20</td><td>Long viết, Trường duyệt</td></tr>
+  <tr><td>Quy tắc nhờ AI</td><td>10</td><td>Phúc</td></tr>
+  <tr><td>Ô 5 tự chấm</td><td>5</td><td>Từng người</td></tr>
+  <tr><td>Quy tắc nâng cao</td><td>+10</td><td>Phú, Phúc, Hiếu, Long (mỗi người 1 nhóm, 2,5đ)</td></tr>
+</table>
+
+</main>
+<footer>Day 23 · GĐ2 · Cabin Data QC · Nhóm CR7</footer>
+</body>
+</html>
