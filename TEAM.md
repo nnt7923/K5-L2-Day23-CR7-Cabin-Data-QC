@@ -7,7 +7,7 @@
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
 | 2A202603329 | Ngô Ngọc Trường | Tích hợp script, TODO-1 và TODO-2 (hồ sơ), xác nhận cờ hồ sơ, soát fork và nộp | Long |
-| | Phú | TODO-3 và TODO-4 (DMS sự kiện, EAR), xác nhận cờ DMS, tuỳ chọn MAR/kịch bản | Phúc |
+| 2A202603333 | Nguyễn Đình Phú | TODO-3 và TODO-4 (DMS sự kiện, EAR), xác nhận cờ DMS, tuỳ chọn MAR/kịch bản | Phúc |
 | 2A202603303 | Phúc | TODO-5 (Bài 3 điểm mặt), xác nhận cờ Bài 3, `ket-qua/prompt_ai.md`, tuỳ chọn vị trí Bài 3 | Phú |
 | | Hiếu | TODO-6 (Bài 2 mặt nạ dây), xác nhận toàn bộ cờ OMS mức cao, tuỳ chọn OMS nâng cao | Long |
 | | Long | TODO-7 (Bài 4 pose), gộp `ket-qua/issue_list.csv`, viết Ô 4, tuỳ chọn danh tính nâng cao | Hiếu |
