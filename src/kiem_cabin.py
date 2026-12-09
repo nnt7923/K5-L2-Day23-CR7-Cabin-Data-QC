@@ -311,16 +311,67 @@ def todo7_bai4_pose(L):
     - điểm vừa occluded=1 vừa outside=1;
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
+    (Long) Visible = có toạ độ, occluded=0, outside=0. Box nối với pose qua person_ann_id.
     """
-    pass
+    ten = L["ten_lop"]
+    for img, anns in L["anh"].items():
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            aid = a["id"]; vt = f"ann={aid}"
+            seat = a.get("attributes", {}).get("seat", "?")
+            pts = L["pose"].get(aid, {})
+            # 1. person không có skeleton nào
+            if not pts:
+                flag("oms", img, vt, "thieu_pose", "cao", "Bài 4", f"person ghế {seat} không có pose")
+                continue
+            # 2. điểm vừa occluded vừa outside (chỉ được chọn một trạng thái)
+            occ_out = [k for k, r in pts.items() if r["occluded"] == "1" and r["outside"] == "1"]
+            if occ_out:
+                flag("oms", img, vt, "pose_occ_out", "cao", "Bài 4",
+                     "điểm vừa Occluded vừa Outside: " + ",".join(map(str, sorted(occ_out))))
+            vis = {k: (float(r["x"]), float(r["y"])) for k, r in pts.items()
+                   if r["x"] != "" and r["occluded"] == "0" and r["outside"] == "0"}
+            # 3. dưới 6 điểm Visible, còn mốc đầu 1–5, mà chưa ghi UNCERTAIN_SCOPE
+            scope = next((r["scope"] for r in pts.values() if r["scope"]), "")
+            if (len(vis) < NGUONG_POSE_VISIBLE and any(k in vis for k in MOC_DAU)
+                    and scope != "UNCERTAIN_SCOPE"):
+                flag("oms", img, vt, "pose_thieu_scope", "tb", "Bài 4",
+                     f"pose ghế {seat} chỉ {len(vis)}/17 Visible mà không ghi UNCERTAIN_SCOPE")
+            # 4. L/R theo ảnh: điểm lẻ (L) phải ở bên trái ảnh -> x(7) < x(6), x(13) < x(12)
+            dao = [f"{l}/{r}" for r, l in ((6, 7), (12, 13))
+                   if l in vis and r in vis and vis[l][0] > vis[r][0]]
+            if dao:
+                flag("oms", img, vt, "pose_dao_lr", "cao", "Bài 4",
+                     f"pose ghế {seat} đảo L/R ở cặp {','.join(dao)} (L = số lẻ = trái ảnh)")
 
 # =====================================================================
 # TUỲ CHỌN (+)
 # =====================================================================
 def tuychon_danh_tinh_nang_cao(L):
     """(+) Bắt cả 'tran.thi.binh_...' (họ phổ biến, chữ thường), toạ độ không có chữ GPS,
-    biển số kiểu 30A-512.34. Và đừng cờ 'GPS tắt' — không có toạ độ thì không lộ vị trí."""
-    pass
+    biển số kiểu 30A-512.34. Và đừng cờ 'GPS tắt' — không có toạ độ thì không lộ vị trí.
+    (Long) Không cờ lại các ca checker cơ bản đã bắt (Ho_Ten, 'GPS <toạ độ>')."""
+    ho = r"(?:nguyen|tran|le|pham|hoang|huynh|phan|vu|vo|dang|bui|do|ho|ngo|duong|ly)"
+    ten = re.compile(rf"(?<![a-z]){ho}[._][a-z]+(?:[._][a-z]+)?", re.I)
+    ten_co_ban = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+")
+    toa_do = re.compile(r"-?\d{1,3}\.\d{3,}\s*[,;]\s*-?\d{1,3}\.\d{3,}")
+    gps_co_ban = re.compile(r"(?:GPS|gps)\D{0,5}-?\d{1,3}\.\d+\s*[,;]\s*-?\d{1,3}\.\d+")
+    bien_so = re.compile(r"(?<!\d)\d{2}[A-Z]{1,2}\d?[- ]?\d{3}\.?\d{2}(?!\d)")
+    for r in L["manifest"]:
+        chuoi = r["file"] + " " + r["ghi_chu"]
+        m = ten.search(chuoi)
+        if m and not ten_co_ban.search(chuoi):
+            flag("hoso", r["file"], "file", "danh_tinh_ten_nang_cao", "cao", "Ô 2",
+                 "tên người dạng chữ thường: " + m.group())
+        m = toa_do.search(r["ghi_chu"])
+        if m and not gps_co_ban.search(r["ghi_chu"]):
+            flag("hoso", r["file"], "ghi_chu", "danh_tinh_gps_nang_cao", "cao", "Ô 2",
+                 "toạ độ không kèm chữ GPS: " + m.group())
+        m = bien_so.search(r["ghi_chu"])
+        if m:
+            flag("hoso", r["file"], "ghi_chu", "danh_tinh_bien_so", "cao", "Ô 2",
+                 "biển số xe: " + m.group())
 
 def tuychon_dms_mar_kich_ban(L):
     """(+) MAR (môi trong 42/46, 44/48) cao >= 10 frame mà mouth không phải yawn; số sự kiện
