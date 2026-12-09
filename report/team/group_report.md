@@ -2,13 +2,13 @@
 
 Người lập: Long (Trường duyệt)   Ngày: 2026-12-09   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
-Report: `ket-qua/report_CAB-B01.csv`, sinh bởi `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv` ở commit nộp. Tổng **72 cờ**, trong đó 53 cờ mức cao (chạy lại sau khi gộp TODO-3/4 của Phú và TODO-6 + OMS nâng cao của Hiếu).
+Report: `ket-qua/report_CAB-B01.csv`, sinh bởi `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv` ở commit nộp. Tổng **68 cờ**, trong đó 53 cờ mức cao (chạy lại sau khi gộp TODO-3/4 của Phú, TODO-6 + OMS nâng cao của Hiếu và bản tinh chỉnh vị trí Bài 3 của Phúc).
 
 ## 1. Máy quét gì
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---|---|---|
 | Hồ sơ (manifest, phiếu, chia tập, ma trận) | 354 dòng manifest, 56 phiếu, 15 ô ma trận (3 phụ kiện × 5 điều kiện sáng) | 29 | 26 |
-| DMS (frame, sự kiện, Bài 3) | 8 clip / 2 880 frame (50 điểm mặt mỗi frame) | 28 | 18 |
+| DMS (frame, sự kiện, Bài 3) | 8 clip / 2 880 frame (50 điểm mặt mỗi frame) | 24 | 18 |
 | OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn COCO + 1 632 điểm pose | 15 | 9 |
 
 Chi tiết theo quy tắc:
@@ -23,14 +23,14 @@ Chi tiết theo quy tắc:
   - EAR (TODO-4): `ear_vs_nhan` 3
   - MAR/kịch bản (tuỳ chọn): `lech_kich_ban` 3, `mar_vs_nhan` 1
   - Bài 3: `dao_trai_phai`, `thieu_skeleton`, `occ_va_out`, `trung_point_id` mỗi loại 1
-  - vị trí (tuỳ chọn): `nhay_diem` 4, `diem_ngoai_hop` 1, `thu_tu_doc` 1
+  - vị trí (tuỳ chọn): `nhay_diem` 1, `diem_ngoai_hop` 1
 - **OMS:**
   - Bài 1: `trung_ghe`, `tre_ghe_lai`, `thieu_thuoc_tinh` mỗi loại 1
   - Bài 2 (TODO-6): `thieu_mat_na`, `mat_na_phu_tay`, `mat_na_trung` mỗi loại 1
   - Bài 4: `thieu_pose`, `pose_occ_out`, `pose_thieu_scope`, `pose_dao_lr` mỗi loại 1
   - OMS nâng cao (tuỳ chọn): `seat_theo_hong` 2, `ghe_tre_lech` 1, `belt_khong_can_cu` 1, `ghe_tre_khong_tre` 1 (mức thấp)
 
-Trên lô luyện CAB-L01 (bản script nộp), phần bắt buộc đạt precision 92,9% và recall 100% (26/26), điểm script 40/40. Phần điểm cộng đạt recall 100% (5/5) và precision 50%.
+Trên lô luyện CAB-L01 (bản script nộp), phần bắt buộc đạt precision 92,9% và recall 100% (26/26), điểm script 40/40. Phần điểm cộng đạt recall 100% (5/5) và precision 71,4%.
 
 ## 2. Người xem gì
 - **Đã mở và xác nhận 34 cờ** (`ket-qua/issue_list.csv`, I-001 đến I-034). Cách chọn:
@@ -52,8 +52,7 @@ Trên lô luyện CAB-L01 (bản script nộp), phần bắt buộc đạt preci
   - **Box lỏng và nhãn thiếu hẳn:** trẻ trong ghế trẻ em mà không có box person nay được `ghe_tre_khong_tre` gợi ý (mức thấp, dựa trên độ tương phản pixel trong lòng ghế; I-040). Box lỏng và người ngồi ghế thường mà thiếu box thì script vẫn không thấy, chỉ phát hiện được khi kiểm tay.
   - **Danh tính:** tên viết thường chỉ bắt được với 16 họ phổ biến, nên họ hiếm sẽ lọt. Biển số chỉ bắt dạng `30A-512.34` / `30A51234`.
 - **Quy tắc còn báo nhầm nhiều:**
-  - `nhay_diem` (4 cờ): báo trùng ở ranh giới đoạn lỗi khác. Hướng sửa: bỏ qua frame liền kề một đoạn đã cờ `dao_trai_phai` hoặc `diem_ngoai_hop`.
-  - `thu_tu_doc`: báo nhầm khi `head=up`. Hướng sửa: bỏ qua frame có `head` khác `front`.
+  - `nhay_diem` và `thu_tu_doc` đã được Phúc sửa: bỏ qua frame cạnh đoạn đảo trái/phải hoặc đoạn có điểm ngoài hộp, và bỏ qua frame `head=up`. Hai cờ nhầm I-021, I-022 cùng cờ `nhay_diem` ở cab_1007 90–91 không còn trong report. Cờ `nhay_diem` còn lại (cab_1001 180–181) đã được Phúc mở, ghi ở `ket-qua/issue/phuc_issue_rows.csv` (PH-006), chưa gộp vào issue list.
 
 ## 4. Quyết định lô: Release / Hold / Rework
 - **Quyết định: Rework.** Trả lô về gán nhãn. Riêng các clip vướng phiếu đồng ý thì tách ra và giữ lại (Hold) cho đến khi xử lý xong hồ sơ.

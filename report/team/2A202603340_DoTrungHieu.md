@@ -32,7 +32,7 @@
      - I-041: ảnh 38, đầu nghiêng sang S4 nhưng hông ở S3.
    - Ảnh lưu ở `ket-qua/issue/xem_oms_{17,19,21,33,36,38}.png`.
    - Kiểm điều kiện không cờ nhầm: không cờ `can_review` của trẻ; ảnh 22 và 24 có mặt nạ đã tách 2 polygon quanh tay (hợp lệ) và không bị cờ; các ghế trẻ em trống (ảnh 10, 18, 37, 39) không bị cờ.
-5. **Cập nhật Ô 4** (`report/team/group_report.md`): số cờ theo report tái tạo (72 cờ, 53 mức cao), các mục OMS Bài 2 và OMS nâng cao, rủi ro còn lọt của phần mặt nạ.
+5. **Cập nhật Ô 4** (`report/team/group_report.md`): số cờ theo report tái tạo (68 cờ, 53 mức cao, sau khi gộp bản sửa Bài 3 của Phúc), các mục OMS Bài 2 và OMS nâng cao, rủi ro còn lọt của phần mặt nạ.
 6. **Kiểm chéo TODO-7 của Long:** lấy toạ độ cổ tay từ `pose_points.csv` theo cùng quy ước Visible (có toạ độ, `occluded=0`, `outside=0`). Mở lại ảnh 23 (`pose_dao_lr`) và thấy điểm 7 nằm bên phải ảnh, nên cờ đúng.
 
 ## Điều rút ra

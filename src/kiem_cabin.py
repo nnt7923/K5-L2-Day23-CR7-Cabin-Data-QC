@@ -620,11 +620,19 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
+    def _la_dao_trai_phai(diem):
+        for sk_trai, sk_phai in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+            xs_t = [diem[p][0] for p in SKELETON[sk_trai] if p in diem]
+            xs_p = [diem[p][0] for p in SKELETON[sk_phai] if p in diem]
+            if xs_t and xs_p and (sum(xs_t) / len(xs_t)) >= (sum(xs_p) / len(xs_p)):
+                return True
+        return False
+
     loi = defaultdict(list)
     chi_tiet_mau = {}
 
     for clip, frows in L["frames"].items():
-        prev_fr, prev_diem = None, None
+        prev_fr, prev_diem, prev_dao, prev_ngoai_skels = None, None, False, set()
         for fr_row in frows:
             fr = int(fr_row["frame"])
             x1, y1 = float(fr_row["face_x1"]), float(fr_row["face_y1"])
@@ -633,14 +641,20 @@ def tuychon_bai3_vi_tri(L):
             diem = diem_dung_duoc(L, clip, fr)
 
             # 1. Điểm nằm ngoài hộp mặt
-            ngoai = [str(pid) for pid, (x, y) in diem.items() if not (x1 <= x <= x2 and y1 <= y <= y2)]
+            ngoai = [pid for pid, (x, y) in diem.items() if not (x1 <= x <= x2 and y1 <= y <= y2)]
+            ngoai_skels = {sk for sk, pids in SKELETON.items() if any(p in ngoai for p in pids)}
+            dao = _la_dao_trai_phai(diem)
             if ngoai:
                 loi[(clip, "diem_ngoai_hop", "tb")].append(fr)
-                chi_tiet_mau.setdefault((clip, "diem_ngoai_hop"), f"điểm ngoài hộp mặt: {','.join(ngoai)}")
+                chi_tiet_mau.setdefault((clip, "diem_ngoai_hop"), f"điểm ngoài hộp mặt: {','.join(str(p) for p in ngoai)}")
 
             # 2. Skeleton nhảy > 10% bề rộng mặt giữa hai frame liên tiếp
             if prev_diem is not None and fr - prev_fr == 1 and w > 0:
                 for sk, pids in SKELETON.items():
+                    if sk in ("mattrai", "matphai", "longmaytrai", "longmayphai") and (dao or prev_dao):
+                        continue
+                    if sk in ngoai_skels or sk in prev_ngoai_skels:
+                        continue
                     chung = [p for p in pids if p in diem and p in prev_diem]
                     if not chung:
                         continue
@@ -653,19 +667,20 @@ def tuychon_bai3_vi_tri(L):
                         chi_tiet_mau.setdefault((clip, "nhay_diem"), f"skeleton {sk} nhảy >10% bề rộng mặt")
                         break
 
-            # 3. Thứ tự dọc: mắt < mũi < miệng (mức thấp)
-            mat_y = [diem[p][1] for p in range(14, 30) if p in diem]
-            mui_y = [diem[p][1] for p in range(10, 14) if p in diem]
-            mieng_y = [diem[p][1] for p in range(30, 50) if p in diem]
-            if mat_y and mui_y and mieng_y:
-                ym = sum(mat_y) / len(mat_y)
-                yn = sum(mui_y) / len(mui_y)
-                yk = sum(mieng_y) / len(mieng_y)
-                if not (ym < yn < yk):
-                    loi[(clip, "thu_tu_doc", "thap")].append(fr)
-                    chi_tiet_mau.setdefault((clip, "thu_tu_doc"), f"thứ tự dọc bất thường (mắt={ym:.1f}, mũi={yn:.1f}, miệng={yk:.1f})")
+            # 3. Thứ tự dọc: mắt < mũi < miệng (mức thấp; mặt ngửa head=up là hợp lệ)
+            if fr_row.get("head") != "up":
+                mat_y = [diem[p][1] for p in range(14, 30) if p in diem]
+                mui_y = [diem[p][1] for p in range(10, 14) if p in diem]
+                mieng_y = [diem[p][1] for p in range(30, 50) if p in diem]
+                if mat_y and mui_y and mieng_y:
+                    ym = sum(mat_y) / len(mat_y)
+                    yn = sum(mui_y) / len(mui_y)
+                    yk = sum(mieng_y) / len(mieng_y)
+                    if not (ym < yn < yk):
+                        loi[(clip, "thu_tu_doc", "thap")].append(fr)
+                        chi_tiet_mau.setdefault((clip, "thu_tu_doc"), f"thứ tự dọc bất thường (mắt={ym:.1f}, mũi={yn:.1f}, miệng={yk:.1f})")
 
-            prev_fr, prev_diem = fr, diem
+            prev_fr, prev_diem, prev_dao, prev_ngoai_skels = fr, diem, dao, ngoai_skels
 
     for (clip, quy_tac, muc), frames in loi.items():
         for a, b in gop_frame(frames):
