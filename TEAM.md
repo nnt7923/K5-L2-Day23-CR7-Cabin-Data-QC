@@ -2,11 +2,11 @@
 
 - Tên nhóm: CR7
 - Level/lớp: L2
-- URL fork public:
+- URL fork public: https://github.com/nnt7923/K5-L2-Day23-CR7-Cabin-Data-QC
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
-| | Trường | Tích hợp script, TODO-1 và TODO-2 (hồ sơ), xác nhận cờ hồ sơ, soát fork và nộp | Long |
+| 2A202603329 | Ngô Ngọc Trường | Tích hợp script, TODO-1 và TODO-2 (hồ sơ), xác nhận cờ hồ sơ, soát fork và nộp | Long |
 | | Phú | TODO-3 và TODO-4 (DMS sự kiện, EAR), xác nhận cờ DMS, tuỳ chọn MAR/kịch bản | Phúc |
 | 2A202603303 | Phúc | TODO-5 (Bài 3 điểm mặt), xác nhận cờ Bài 3, `ket-qua/prompt_ai.md`, tuỳ chọn vị trí Bài 3 | Phú |
 | | Hiếu | TODO-6 (Bài 2 mặt nạ dây), xác nhận toàn bộ cờ OMS mức cao, tuỳ chọn OMS nâng cao | Long |
