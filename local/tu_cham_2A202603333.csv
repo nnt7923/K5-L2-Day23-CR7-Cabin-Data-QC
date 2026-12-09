@@ -1,0 +1,7 @@
+﻿nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,3,,
+Synthetic & domain gap,Day 17–18,3,,
+Pipeline & active learning,Day 19,3,,
+Road elements & SVM,Day 20,3,,
+Gán nhãn DMS & OMS,Day 21–22,3,"Gán nhãn DMS/landmark và OMS/pose trên CVAT (task Phu-OMS, Phu-Pose, day21-g03-*).",Rà lại nhãn eye/mouth theo các cờ DMS đã xác nhận.
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Viết TODO-3, TODO-4 và MAR/kịch bản trong kiem_cabin.py; lô luyện recall 84,6%, precision 91,7%; 7 issue DMS trong ket-qua/issue/phu_issue_rows.csv.",Gộp issue vào issue_list cùng Long và chạy lại report cuối khi nhóm gộp code.
