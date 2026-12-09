@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,3,"Hoàn thành lab Day 16 (commit ecb0498: TV2 verify trên pool tăng từ 4/20 lên 15/20, kiểm 8 ca bằng mắt).",Ôn lại tiêu chí kiểm tra rò rỉ theo person_id khi ghép dataset công khai.
+Synthetic & domain gap,Day 17–18,2,"Đã nộp bài Day 17 (commit 996a47b, ảnh GenAI và nhãn CARLA), chưa hoàn thiện thư mục Day 18 DomainGapAugmentation.",Thực hành lại phần đo domain gap và augmentation của Day 18.
+Pipeline & active learning,Day 19,1,Thư mục Day 19 ActiveLearningPipeline chưa có bài làm nên cần tự bổ sung lại kiến thức vòng lặp chọn mẫu.,Xem lại slide và chạy thử pipeline lọc mẫu bất định của Day 19.
+Road elements & SVM,Day 20,3,Đã nộp bài Day 20 cùng nhóm Ronaldo (commit dd53cdf) về phân loại và kiểm tra nhãn Road elements & SVM.,Ôn lại các lỗi biên hay gặp khi kiểm tra thuộc tính và vạch đường.
+Gán nhãn DMS & OMS,Day 21–22,3,"Hoàn thành lab Day 22 OMS & Pose (commit 35d0a7c, export OMS và Pose) và nắm quy ước DMS Bài 3 trái/phải theo ảnh.",Áp dụng kiểm chéo DMS theo quy ước Day 21 và ôn lại ca che khuất/ngửa mặt.
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Hoàn thành TODO-5 và tuỳ chọn Vị trí Bài 3 (0 cờ nhầm Bài 3 trên CAB-L01, 8/8 unit test OK), viết prompt_ai.md (5/5 sai, 0/5 đúng), xác nhận 6 cờ Bài 3 trên CAB-B01 và kiểm chéo DMS cho Phú.",Rà lại toàn bộ hồ sơ nộp cuối trên fork và tải tệp Ô 5 lên LMS đúng hạn.
